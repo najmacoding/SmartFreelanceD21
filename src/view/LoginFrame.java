@@ -51,21 +51,24 @@ public class LoginFrame extends JFrame {
         inner.setLayout(new BoxLayout(inner, BoxLayout.Y_AXIS));
         inner.setBackground(SwingTheme.WHITE);
         inner.setBorder(new CompoundBorder(
-            new EmptyBorder(12, 12, 12, 12),
-            new CompoundBorder(new LineBorder(SwingTheme.BORDER, 1), new EmptyBorder(18, 18, 18, 18))
+            new LineBorder(SwingTheme.BORDER, 1),
+            new EmptyBorder(18, 18, 18, 18)
         ));
 
         JLabel lblTitle = new JLabel("Smart Freelance and Project Matching System");
         lblTitle.setFont(SwingTheme.FONT_SUBTITLE);
         lblTitle.setForeground(SwingTheme.TEXT);
+        lblTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        JLabel lblDesc = new JLabel("<html><body style='width:380px; margin-top:8px;'>Aplikasi desktop untuk mencocokkan proyek dengan freelancer berdasarkan skor kecocokan (Smart Matching).</body></html>");
+        JLabel lblDesc = new JLabel("<html><body style='width:350px; margin-top:8px;'>Aplikasi desktop untuk mencocokkan proyek dengan freelancer berdasarkan skor kecocokan (Smart Matching).</body></html>");
         lblDesc.setFont(SwingTheme.FONT_REGULAR);
         lblDesc.setForeground(SwingTheme.TEXT);
+        lblDesc.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        JLabel lblFiturTitle = new JLabel("<html><div style='margin-top:12px;'><b>Fitur utama:</b></div></html>");
+        JLabel lblFiturTitle = new JLabel("<html><div style='margin-top:14px;'><b>Fitur utama:</b></div></html>");
         lblFiturTitle.setFont(SwingTheme.FONT_BOLD);
         lblFiturTitle.setForeground(SwingTheme.TEXT);
+        lblFiturTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JLabel lblFiturList = new JLabel(
             "<html><div style='line-height:1.7; margin-top:4px;'>" +
@@ -77,21 +80,35 @@ public class LoginFrame extends JFrame {
         );
         lblFiturList.setFont(SwingTheme.FONT_REGULAR);
         lblFiturList.setForeground(SwingTheme.TEXT);
+        lblFiturList.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        JLabel lblVer = new JLabel("<html><div style='margin-top:14px;'>Versi 1.0  |  UAS Pemrograman Berorientasi Objek 2026/2027</div></html>");
-        lblVer.setFont(SwingTheme.FONT_REGULAR);
-        lblVer.setForeground(SwingTheme.MUTED);
+        JLabel lblKelompokTitle = new JLabel("<html><div style='margin-top:16px;'><b>Dikembangkan oleh:</b></div></html>");
+        lblKelompokTitle.setFont(SwingTheme.FONT_BOLD);
+        lblKelompokTitle.setForeground(SwingTheme.TEXT);
+        lblKelompokTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JLabel lblKelompokList = new JLabel(
+            "<html><div style='line-height:1.7; margin-top:4px; color:#6E6E6E;'>" +
+            "1. Diwanti Najma Tsaqib (257006111107)<br>" +
+            "2. Nazwa Khoerunnisa Hendriansyah  (257006111110)<br>" +
+            "3. Alia Zirlyanti Aripin (257006111111)<br>" +
+            "Informatika — UAS Pemrograman Berorientasi Objek" +
+            "</div></html>"
+        );
+        lblKelompokList.setFont(SwingTheme.FONT_REGULAR);
+        lblKelompokList.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         inner.add(lblTitle);
         inner.add(lblDesc);
         inner.add(lblFiturTitle);
         inner.add(lblFiturList);
-        inner.add(lblVer);
+        inner.add(lblKelompokTitle);
+        inner.add(lblKelompokList);
         inner.add(Box.createVerticalGlue());
 
         JPanel padWrap = new JPanel(new BorderLayout());
         padWrap.setBackground(SwingTheme.BG);
-        padWrap.setBorder(new EmptyBorder(10, 10, 10, 10));
+        padWrap.setBorder(new EmptyBorder(12, 12, 12, 12));
         padWrap.add(inner, BorderLayout.CENTER);
 
         outer.add(padWrap, BorderLayout.CENTER);
