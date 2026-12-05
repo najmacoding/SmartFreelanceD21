@@ -1,58 +1,186 @@
-# Smart Freelance & Project Matching System (Tema D21)
+# Smart Freelance & Project Matching System
+### Tema D21 — Proyek Akhir Pemrograman Berorientasi Objek (PBO)
 
-Aplikasi desktop rekomendasi *freelancer* dan pelacakan progres proyek (*milestone*) berbasis **Java Swing** dan **MySQL**, dikembangkan untuk memenuhi Proyek Akhir Mata Kuliah Pemrograman Berorientasi Objek (PBO).
+Aplikasi desktop berbasis **Java Swing dan MySQL** yang dirancang untuk membantu client menemukan freelancer yang sesuai dengan kebutuhan proyek melalui sistem pencocokan otomatis (*smart matching*), sekaligus menyediakan pengelolaan proyek dan pelacakan progres berbasis milestone.
 
-## 👥 Anggota Kelompok
-* **Diwanti Najma Tsaqib** (257006111107)
-* **Nazwa Khoerunnisa Hendriansyah** (257006111110)
-* **Alia Zirlyanti Aripin** (257006111111)
-
-**Dosen Pengampu:** Rohmat Gunawan, M.T.  
-**Program Studi:** Informatika — Fakultas Teknik, Universitas Siliwangi (2026)
+Sistem ini dikembangkan sebagai implementasi konsep Pemrograman Berorientasi Objek (PBO) dalam proyek akhir mata kuliah PBO, Program Studi Informatika, Universitas Siliwangi.
 
 ---
 
 ## ✨ Fitur Utama
-1. **Autentikasi Multi-Peran (`LoginFrame`)**: Mendukung peran **Client**, **Freelancer**, dan **Admin** dengan pembatasan hak akses masing-masing.
-2. **Smart Project-Freelancer Matching**: Pemeringkatan kandidat otomatis berbasis pembobotan multikriteria:
-   * **50%** Kesesuaian Keahlian (*Skill*)
-   * **30%** Kesesuaian Anggaran (*Budget* via polimorfisme `hitungBiaya()`)
-   * **20%** Reputasi *Rating* (skala 5.0)
-   * *Penalti **-30%** (faktor `0.70`) untuk kandidat berstatus `BUSY`.*
-3. **Kontrol & Pelacakan Milestone**: Validasi ketat total bobot tahapan harus tepat **100%**, mendukung alur `PENDING` → `IN_PROGRESS` → `SUBMITTED` → `APPROVED` / `REVISION`, serta otomatis mengubah status proyek menjadi `COMPLETED`.
-4. **Evaluasi Kinerja & Reputasi**: Pemberian *rating* (1–5) dan ulasan satu kali setelah proyek `COMPLETED` yang langsung memperbarui rata-rata *rating* *freelancer*.
+
+### 1. Multi-Role Authentication
+Sistem autentikasi dengan tiga jenis pengguna dan hak akses berbeda:
+- **Client** — Membuat proyek, mencari freelancer, dan memantau progres proyek.
+- **Freelancer** — Mengelola profil, menerima proyek, dan memperbarui progres milestone.
+- **Admin** — Mengelola dan memantau data serta aktivitas sistem.
+
+### 2. Smart Project-Freelancer Matching
+Sistem rekomendasi otomatis untuk menentukan freelancer yang paling sesuai dengan kebutuhan proyek berdasarkan pembobotan multikriteria.
+
+| Kriteria | Bobot |
+|---|---:|
+| Kesesuaian Keahlian (Skill) | 50% |
+| Kesesuaian Anggaran (Budget) | 30% |
+| Reputasi (Rating) | 20% |
+
+- Kandidat dengan status `BUSY` mendapatkan penalti skor sebesar 30% melalui faktor pengali `0.70`.
+- Perhitungan biaya menggunakan konsep polimorfisme melalui method `hitungBiaya()`.
+
+### 3. Project & Milestone Tracking
+Pengelolaan proyek dengan tahapan kerja yang terstruktur dan tervalidasi.
+
+- Total bobot seluruh milestone wajib tepat 100%.
+- Mendukung alur status:
+  `PENDING` → `IN_PROGRESS` → `SUBMITTED` → `APPROVED` / `REVISION`
+- Status proyek otomatis berubah menjadi `COMPLETED` setelah seluruh milestone disetujui.
+
+### 4. Rating & Freelancer Reputation
+Evaluasi kinerja freelancer setelah proyek selesai.
+
+- Client dapat memberikan rating 1–5 dan ulasan.
+- Setiap proyek hanya dapat menerima satu evaluasi.
+- Rating yang diberikan otomatis memperbarui rata-rata reputasi freelancer.
 
 ---
 
-## 🏗️ Arsitektur & Penerapan Konsep PBO
-Aplikasi dibangun menggunakan pola **Layered Architecture** (*View → Service → Database/DAO → MySQL*) dan menerapkan pilar utama PBO:
-* **Abstraction & Inheritance**: `abstract class User` (`Client`, `Freelancer`, `Admin`) dan `abstract class Project` (`FixedProject`, `HourlyProject`).
-* **Polymorphism**: *Method overriding* pada `hitungBiaya(Freelancer)` dan `getDashboardInfo()`.
-* **Encapsulation**: Seluruh atribut entitas menggunakan *modifier* `private` dengan akses kontrol *getter/setter*.
-* **Composition & Aggregation**: Relasi komposisi `Project` dengan `List<Milestone>` serta agregasi `MatchResult` dengan `Freelancer`.
-* **Custom Exception & JDBC Transaction**: Validasi aturan bisnis melalui `InvalidBudgetException` dan `ValidationException`, didukung transaksi atomik `commit()` dan `rollback()`.
+## 🏗️ Arsitektur Sistem
+
+Aplikasi menggunakan pendekatan **Layered Architecture** untuk memisahkan antarmuka, logika bisnis, dan pengelolaan data.
+
+```text
+View (Java Swing)
+       |
+       v
+Service Layer
+       |
+       v
+DAO / Database Layer
+       |
+       v
+MySQL Database
+```
+
+Pemisahan layer ini bertujuan agar kode lebih terstruktur, mudah dipelihara, dan memiliki tanggung jawab yang jelas pada setiap bagian sistem.
+
+---
+
+## 🧠 Implementasi Konsep PBO
+
+Proyek ini menerapkan berbagai konsep utama Pemrograman Berorientasi Objek.
+
+| Konsep | Implementasi |
+|---|---|
+| Abstraction | `abstract class User` dan `abstract class Project` |
+| Inheritance | `Client`, `Freelancer`, `Admin`, `FixedProject`, `HourlyProject` |
+| Polymorphism | Method overriding `hitungBiaya(Freelancer)` dan `getDashboardInfo()` |
+| Encapsulation | Atribut entitas menggunakan modifier `private` dengan getter/setter |
+| Composition | `Project` memiliki kumpulan `List<Milestone>` |
+| Aggregation | `MatchResult` mereferensikan objek `Freelancer` |
+| Custom Exception | `InvalidBudgetException` dan `ValidationException` |
+| JDBC Transaction | Pengelolaan transaksi database menggunakan `commit()` dan `rollback()` |
 
 ---
 
 ## 🛠️ Teknologi yang Digunakan
-* **Bahasa Pemrograman:** Java (JDK 26)
-* **Antarmuka Pengguna:** Java Swing (`FlatLaf 3.5.4` & `SwingTheme`)
-* **Basis Data:** MySQL (`mysql-connector-j-26.10.0.jar`)
-* **IDE:** Apache NetBeans (Java with Ant)
+
+| Teknologi | Keterangan |
+|---|---|
+| Java | JDK 26 |
+| Java Swing | Desktop GUI |
+| FlatLaf | Modern UI Look and Feel |
+| MySQL | Relational Database |
+| MySQL Connector/J | JDBC Database Connectivity |
+| Apache NetBeans | IDE |
+| Ant | Build System |
 
 ---
 
-## 🚀 Cara Menjalankan Aplikasi
-1. **Clone atau Download Repository**
-   ```bash
-   git clone https://github.com
-   ```
-2. **Siapkan Database MySQL**
-   * Jalankan MySQL (XAMPP / Laragon / MySQL Server).
-   * Buat database baru bernama `smart_freelance_d21`.
-   * Import file skema SQL (`.sql`) yang tersedia di folder database proyek.
-   * Sesuaikan konfigurasi `URL`, `USER`, dan `PASSWORD` pada `src/database/DBConnection.java`.
-3. **Buka & Jalankan di NetBeans**
-   * Buka Apache NetBeans → **File > Open Project** → pilih folder proyek.
-   * Pastikan library `mysql-connector-j` dan `flatlaf` sudah terpasang di bagian **Libraries**.
-   * Jalankan file `src/main/Main.java` (**Shift + F6**).
+## 🚀 Instalasi dan Cara Menjalankan
+
+### Prasyarat
+
+Pastikan perangkat telah memiliki:
+- Java Development Kit (JDK) 26
+- Apache NetBeans
+- MySQL Server atau XAMPP / Laragon
+- Library MySQL Connector/J
+- Library FlatLaf 3.5.4
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/USERNAME/REPOSITORY.git
+```
+
+Masuk ke folder proyek:
+
+```bash
+cd REPOSITORY
+```
+
+> Ganti `USERNAME/REPOSITORY` dengan alamat repository GitHub yang sebenarnya.
+
+### 2. Konfigurasi Database
+
+1. Jalankan MySQL melalui XAMPP, Laragon, atau MySQL Server.
+2. Buat database dengan nama `smart_freelance_d21`.
+3. Import file SQL yang tersedia pada folder database proyek.
+4. Buka file `src/database/DBConnection.java`.
+5. Sesuaikan konfigurasi koneksi database:
+
+```java
+URL = "jdbc:mysql://localhost:3306/smart_freelance_d21";
+USER = "root";
+PASSWORD = "";
+```
+
+> Sesuaikan username dan password dengan konfigurasi MySQL pada perangkat masing-masing.
+
+### 3. Buka Project di NetBeans
+
+1. Buka Apache NetBeans.
+2. Pilih **File → Open Project**.
+3. Pilih folder repository yang telah di-clone.
+4. Pastikan library MySQL Connector/J dan FlatLaf sudah ditambahkan pada bagian Libraries.
+5. Pastikan konfigurasi database sudah sesuai.
+
+### 4. Jalankan Aplikasi
+
+Jalankan file utama:
+
+```text
+src/main/Main.java
+```
+
+Atau klik kanan project → **Run**.
+
+---
+
+## 📚 Mata Kuliah
+
+**Pemrograman Berorientasi Objek (PBO)**
+
+- Program Studi Informatika
+- Fakultas Teknik
+- Universitas Siliwangi
+- Tahun Akademik 2026
+
+---
+
+## 👥 Anggota Kelompok
+
+| Nama | NPM |
+|---|---|
+| Diwanti Najma Tsaqib | 257006111107 |
+| Nazwa Khoerunnisa Hendriansyah | 257006111110 |
+| Alia Zirlyanti Aripin | 257006111111 |
+
+**Dosen Pengampu:** Rohmat Gunawan, M.T.
+
+---
+
+<p align="center">
+  <b>Smart Freelance & Project Matching System</b><br>
+  <i>Smart Matching. Structured Workflow. Better Collaboration.</i>
+</p>
