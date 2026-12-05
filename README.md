@@ -116,7 +116,7 @@ git clone https://github.com/najmacoding/SmartFreelanceD21.git
 Masuk ke folder proyek:
 
 ```bash
-cd REPOSITORY
+cd SmartFreelanceD21
 ```
 
 ### 2. Konfigurasi Database
