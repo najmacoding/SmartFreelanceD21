@@ -110,7 +110,7 @@ Pastikan perangkat telah memiliki:
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/USERNAME/REPOSITORY.git
+git clone https://github.com/najmacoding/SmartFreelanceD21.git
 ```
 
 Masuk ke folder proyek:
@@ -118,8 +118,6 @@ Masuk ke folder proyek:
 ```bash
 cd REPOSITORY
 ```
-
-> Ganti `USERNAME/REPOSITORY` dengan alamat repository GitHub yang sebenarnya.
 
 ### 2. Konfigurasi Database
 
@@ -134,8 +132,6 @@ URL = "jdbc:mysql://localhost:3306/smart_freelance_d21";
 USER = "root";
 PASSWORD = "";
 ```
-
-> Sesuaikan username dan password dengan konfigurasi MySQL pada perangkat masing-masing.
 
 ### 3. Buka Project di NetBeans
 
