@@ -11,9 +11,9 @@ Sistem ini dikembangkan sebagai implementasi konsep Pemrograman Berorientasi Obj
 
 ### 1. Multi-Role Authentication
 Sistem autentikasi dengan tiga jenis pengguna dan hak akses berbeda:
-- **Client** — Membuat proyek, mencari freelancer, dan memantau progres proyek.
-- **Freelancer** — Mengelola profil, menerima proyek, dan memperbarui progres milestone.
-- **Admin** — Mengelola dan memantau data serta aktivitas sistem.
+- **Client** — Membuat proyek, menjalankan Smart Matching, menugaskan freelancer, menyetujui milestone, dan memberi rating.
+- **Freelancer** — Melihat proyek yang ditugaskan dan memperbarui status milestone.
+- **Admin** — Memantau seluruh proyek dan daftar freelancer beserta reputasinya.
 
 ### 2. Smart Project-Freelancer Matching
 Sistem rekomendasi otomatis untuk menentukan freelancer yang paling sesuai dengan kebutuhan proyek berdasarkan pembobotan multikriteria.
@@ -52,10 +52,10 @@ Aplikasi menggunakan pendekatan **Layered Architecture** untuk memisahkan antarm
 View (Java Swing)
        |
        v
-Service Layer
+Service Layer (logika bisnis + JDBC)
        |
        v
-DAO / Database Layer
+DBConnection
        |
        v
 MySQL Database
@@ -88,9 +88,9 @@ Proyek ini menerapkan berbagai konsep utama Pemrograman Berorientasi Objek.
 |---|---|
 | Java | JDK 26 |
 | Java Swing | Desktop GUI |
-| FlatLaf | Modern UI Look and Feel |
+| FlatLaf | Library tema Swing (disertakan di folder `lib`) |
 | MySQL | Relational Database |
-| MySQL Connector/J | JDBC Database Connectivity |
+| MySQL Connector/J | JDBC Database Connectivity (disertakan di folder `lib`) |
 | Apache NetBeans | IDE |
 | Ant | Build System |
 
@@ -104,8 +104,8 @@ Pastikan perangkat telah memiliki:
 - Java Development Kit (JDK) 26
 - Apache NetBeans
 - MySQL Server atau XAMPP / Laragon
-- Library MySQL Connector/J
-- Library FlatLaf 3.5.4
+
+Library MySQL Connector/J dan FlatLaf sudah disertakan di folder `lib`, sehingga tidak perlu diunduh terpisah.
 
 ### 1. Clone Repository
 
@@ -123,7 +123,7 @@ cd SmartFreelanceD21
 
 1. Jalankan MySQL melalui XAMPP, Laragon, atau MySQL Server.
 2. Buat database dengan nama `smart_freelance_d21`.
-3. Import file SQL yang tersedia pada folder database proyek.
+3. Import file SQL yang ada di folder `database` ke database tersebut: [ISI NAMA FILE SQL, urutkan jika lebih dari satu].
 4. Buka file `src/database/DBConnection.java`.
 5. Sesuaikan konfigurasi koneksi database:
 
@@ -138,7 +138,7 @@ PASSWORD = "";
 1. Buka Apache NetBeans.
 2. Pilih **File → Open Project**.
 3. Pilih folder repository yang telah di-clone.
-4. Pastikan library MySQL Connector/J dan FlatLaf sudah ditambahkan pada bagian Libraries.
+4. Library (MySQL Connector/J dan FlatLaf) sudah disertakan di folder `lib`. Jika muncul tanda merah, klik kanan project → **Resolve Reference Problems**.
 5. Pastikan konfigurasi database sudah sesuai.
 
 ### 4. Jalankan Aplikasi
@@ -150,6 +150,16 @@ src/main/Main.java
 ```
 
 Atau klik kanan project → **Run**.
+
+---
+
+## 🔑 Akun Demo
+
+| Peran | Email | Password |
+|---|---|---|
+| Admin | admin@unsil.ac.id | admin123 |
+| Client | budi@client.com | 123 |
+| Freelancer | andi@dev.com | 123 |
 
 ---
 
