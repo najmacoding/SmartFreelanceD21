@@ -149,6 +149,10 @@ public class ProjectService {
         pst.setInt(1, freelancerId);
         pst.setInt(2, projectId);
         pst.executeUpdate();
+        
+        PreparedStatement pstStatus = conn.prepareStatement("UPDATE freelancer_detail SET status = 'BUSY' WHERE user_id = ?");
+        pstStatus.setInt(1, freelancerId);
+        pstStatus.executeUpdate();
     }
 
     public void updateStatusMilestone(int milestoneId, int projectId, String statusBaru) throws SQLException {
@@ -157,6 +161,12 @@ public class ProjectService {
         pst.setString(1, statusBaru);
         pst.setInt(2, milestoneId);
         pst.executeUpdate();
+        
+        PreparedStatement pstFree = conn.prepareStatement(
+                    "UPDATE freelancer_detail SET status = 'AVAILABLE' WHERE user_id = (SELECT freelancer_id FROM projects WHERE id = ?)"
+                );
+                pstFree.setInt(1, projectId);
+                pstFree.executeUpdate();
 
         // Cek apakah SEMUA milestone proyek ini sudah APPROVED
         if ("APPROVED".equals(statusBaru)) {
